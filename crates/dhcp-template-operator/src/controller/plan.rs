@@ -50,8 +50,7 @@ impl<'a> Plan<'a> {
         manifests: &'a [DynamicObject],
     ) -> Result<Plan<'a>, PlanDiffError> {
         let pending = status
-            .map(|status| status.objects.clone())
-            .unwrap_or_default();
+            .map_or_default(|status| status.objects.clone());
 
         let apply = manifests
             .iter()
