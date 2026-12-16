@@ -38,9 +38,7 @@ impl StatusExt<DHCPTemplate> for Api<DHCPTemplate> {
             .chain(
                 current
                     .status
-                    .map(|status| status.conditions)
-                    .unwrap_or_default()
-                    .into_iter(),
+                    .map_or_default(|status| status.conditions),
             )
             .unique_by(|condition| condition.type_)
             .collect();

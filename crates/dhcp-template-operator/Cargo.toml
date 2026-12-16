@@ -16,7 +16,7 @@ futures-util = { workspace = true }
 itertools = { workspace = true }
 k8s-openapi = { workspace = true, features = ["latest", "schemars"] }
 kube = { workspace = true, features = ["runtime", "derive", "unstable-runtime"] }
-minijinja = { workspace = true }
+minijinja = { workspace = true, features = ["serde"] }
 moka = { workspace = true }
 schemars = { workspace = true }
 serde = { workspace = true, features = ["rc"] }

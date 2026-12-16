@@ -3,7 +3,7 @@ use std::sync::Arc;
 use dhcp_template_api::Node;
 use dhcp_template_crd::DHCPTemplateSpec;
 use kube::api::DynamicObject;
-use minijinja::{Environment, context};
+use minijinja::{Environment, context, value::Serde};
 use serde::Deserialize;
 use serde_yaml::Deserializer;
 use tracing::{Level, instrument};
@@ -25,7 +25,12 @@ impl ManifestTemplate<Vec<Arc<Node>>> for DHCPTemplateSpec {
     #[instrument(skip_all, ret(level = Level::DEBUG), err(level = Level::WARN))]
     fn render(&self, data: Vec<Arc<Node>>) -> Result<Vec<DynamicObject>, TemplateError> {
         let environment = Environment::new();
-        let manifests = environment.render_str(&self.template, context!(nodes => data))?;
+        let manifests = environment.render_str(
+            &self.template,
+            context! {
+                nodes => Serde(data),
+            },
+        )?;
 
         let objects: Vec<Option<DynamicObject>> = Deserializer::from_str(&manifests)
             .map(Option::<DynamicObject>::deserialize)

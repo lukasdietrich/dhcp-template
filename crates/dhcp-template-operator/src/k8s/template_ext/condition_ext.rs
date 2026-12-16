@@ -63,8 +63,7 @@ impl DHCPTemplateStatusConditionExt for Api<DHCPTemplate> {
             object
                 .status
                 .as_ref()
-                .map(|status| status.objects.clone())
-                .unwrap_or_default(),
+                .map_or_default(|status| status.objects.clone()),
             reason,
             type_,
             message,
